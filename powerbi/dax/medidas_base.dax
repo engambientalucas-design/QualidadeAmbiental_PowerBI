@@ -1,0 +1,196 @@
+/*
+    Medidas DAX iniciais - QualidadeAmbiental Power BI
+
+    Observacao:
+    Este arquivo assume que a tabela fato no Power BI sera chamada
+    FatoResultadosConformidade.
+
+    Caso a consulta seja mantida como ConformidadeResultados, substitua
+    FatoResultadosConformidade pelo nome final da tabela no modelo.
+
+    Regra de arquitetura:
+    As classificacoes de conformidade vem do SQL Server. O DAX abaixo
+    agrega e comunica os resultados; nao recria regras ambientais complexas.
+*/
+
+// ============================================================
+// Medidas base
+// ============================================================
+
+Total Resultados =
+COUNTROWS ( FatoResultadosConformidade )
+
+Resultados Com Limite =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[PossuiLimiteReferencia] = 1
+)
+
+Resultados Sem Limite =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[ClassificacaoResultado] = "Sem limite de referencia"
+)
+
+Resultados Conformes =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[ClassificacaoResultado] = "Conforme"
+)
+
+Resultados Nao Conformes =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[IndicadorNaoConforme] = 1
+)
+
+Total Amostras =
+DISTINCTCOUNT ( FatoResultadosConformidade[CodigoAmostra] )
+
+Total Parametros =
+DISTINCTCOUNT ( FatoResultadosConformidade[NomeParametro] )
+
+Total Pontos =
+DISTINCTCOUNT ( FatoResultadosConformidade[NomePonto] )
+
+Parametros Criticos =
+CALCULATE (
+    DISTINCTCOUNT ( FatoResultadosConformidade[NomeParametro] ),
+    FatoResultadosConformidade[IndicadorNaoConforme] = 1
+)
+
+Pontos Afetados =
+CALCULATE (
+    DISTINCTCOUNT ( FatoResultadosConformidade[NomePonto] ),
+    FatoResultadosConformidade[IndicadorNaoConforme] = 1
+)
+
+Total Resultados Geral =
+CALCULATE (
+    [Total Resultados],
+    ALLSELECTED ( FatoResultadosConformidade )
+)
+
+Resultados Com Limite Geral =
+CALCULATE (
+    [Resultados Com Limite],
+    ALLSELECTED ( FatoResultadosConformidade )
+)
+
+Resultados Nao Conformes Geral =
+CALCULATE (
+    [Resultados Nao Conformes],
+    ALLSELECTED ( FatoResultadosConformidade )
+)
+
+// ============================================================
+// Medidas percentuais
+// ============================================================
+
+Taxa Conformidade =
+DIVIDE ( [Resultados Conformes], [Resultados Com Limite] )
+
+Taxa Nao Conformidade =
+DIVIDE ( [Resultados Nao Conformes], [Resultados Com Limite] )
+
+Taxa Sem Limite =
+DIVIDE ( [Resultados Sem Limite], [Total Resultados] )
+
+Taxa Nao Conformidade Geral =
+DIVIDE ( [Resultados Nao Conformes Geral], [Resultados Com Limite Geral] )
+
+// ============================================================
+// Medidas temporais
+// ============================================================
+
+Ultima Data Coleta =
+MAX ( FatoResultadosConformidade[DataColeta] )
+
+Primeira Data Coleta =
+MIN ( FatoResultadosConformidade[DataColeta] )
+
+// ============================================================
+// Medidas de ranking
+// ============================================================
+
+Parametro Mais Critico =
+VAR RankingParametros =
+    TOPN (
+        1,
+        SUMMARIZE (
+            FatoResultadosConformidade,
+            FatoResultadosConformidade[NomeParametro],
+            "QtdNaoConformes", [Resultados Nao Conformes]
+        ),
+        [QtdNaoConformes],
+        DESC,
+        FatoResultadosConformidade[NomeParametro],
+        ASC
+    )
+RETURN
+    CONCATENATEX (
+        RankingParametros,
+        FatoResultadosConformidade[NomeParametro],
+        ", "
+    )
+
+Ponto Mais Critico =
+VAR RankingPontos =
+    TOPN (
+        1,
+        SUMMARIZE (
+            FatoResultadosConformidade,
+            FatoResultadosConformidade[NomePonto],
+            "QtdNaoConformes", [Resultados Nao Conformes]
+        ),
+        [QtdNaoConformes],
+        DESC,
+        FatoResultadosConformidade[NomePonto],
+        ASC
+    )
+RETURN
+    CONCATENATEX (
+        RankingPontos,
+        FatoResultadosConformidade[NomePonto],
+        ", "
+    )
+
+// ============================================================
+// Medidas de apoio visual
+// ============================================================
+
+Titulo Periodo Selecionado =
+VAR DataInicial = MIN ( FatoResultadosConformidade[DataColeta] )
+VAR DataFinal = MAX ( FatoResultadosConformidade[DataColeta] )
+RETURN
+    "Periodo: "
+        & FORMAT ( DataInicial, "dd/MM/yyyy" )
+        & " a "
+        & FORMAT ( DataFinal, "dd/MM/yyyy" )
+
+Status Conformidade Geral =
+VAR Taxa = [Taxa Conformidade]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Taxa ), "Sem dados avaliaveis",
+        Taxa >= 0.9, "Conformidade elevada",
+        Taxa >= 0.75, "Conformidade moderada",
+        "Atencao requerida"
+    )
+
+/*
+    DimData recomendada para o primeiro ciclo:
+
+    DimData =
+    ADDCOLUMNS (
+        CALENDAR (
+            MIN ( FatoResultadosConformidade[DataColeta] ),
+            MAX ( FatoResultadosConformidade[DataColeta] )
+        ),
+        "Ano", YEAR ( [Date] ),
+        "Mes Numero", MONTH ( [Date] ),
+        "Mes", FORMAT ( [Date], "mmmm" ),
+        "Ano Mes", FORMAT ( [Date], "yyyy-MM" )
+    )
+*/
