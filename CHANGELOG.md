@@ -2,6 +2,18 @@
 
 Todas as mudancas relevantes deste projeto devem ser registradas neste arquivo.
 
+## [v1.0.0] - 2026-05-20 - Versao portfolio preparada
+
+### Atualizado
+
+- `README.md` reestruturado como case principal de portfolio.
+- Incluidas secoes de objetivo, visao geral, screenshots, arquitetura analitica, indicadores, medidas DAX, decisoes tecnicas, validacao tecnica, limitacoes, estrutura do repositorio e instrucoes de abertura.
+
+### Validado
+
+- Prints finais das 8 paginas referenciados no README.
+- Repositorio limpo para publicacao, mantendo fora do GitHub arquivos locais de diagnostico, backups, caches e exportacoes CSV.
+
 ## [v0.1.3] - 2026-05-19 - Estetica avancada concluida
 
 ### Atualizado
