@@ -1,74 +1,87 @@
 # Dashboard de Qualidade Ambiental - Power BI
 
-Projeto de Business Intelligence em Power BI para monitoramento de qualidade ambiental, com foco em resultados laboratoriais, conformidade, nao conformidades, parametros criticos, pontos de monitoramento, responsaveis e validacao tecnica.
+Camada analítica em Power BI do projeto `QualidadeAmbiental_SQLServer`, com indicadores de conformidade, parâmetros críticos, pontos de monitoramento, análise temporal e validação técnica de resultados ambientais.
 
-Este projeto faz parte de um case de portfolio e representa a camada analitica de uma solucao maior baseada em SQL Server.
+Este projeto apresenta a camada de visualização e análise desenvolvida como continuação direta do projeto `QualidadeAmbiental_SQLServer`.
+
+Enquanto o projeto SQL Server concentra a modelagem relacional, regras de negócio, views oficiais e estruturação dos dados ambientais, este repositório representa a camada de visualização, análise executiva, indicadores DAX e validação técnica em Power BI.
+
+A separação entre os repositórios mantém responsabilidades claras dentro de um ecossistema de dados completo:
+
+- `QualidadeAmbiental_SQLServer`: camada de banco de dados, modelagem relacional, regras de conformidade, views e exportações.
+- `QualidadeAmbiental_PowerBI`: camada analítica, tratamento em Power Query, modelo semântico, medidas DAX, dashboards e storytelling.
+
+Fluxo demonstrado:
+
+```text
+SQL Server -> Views oficiais/exportações CSV -> Power Query -> Modelo Power BI -> DAX -> Dashboard Executivo
+```
 
 ## Objetivo
 
-Transformar dados laboratoriais de monitoramento ambiental em um dashboard executivo e tecnico, permitindo responder perguntas como:
+Transformar dados laboratoriais de monitoramento ambiental em um dashboard executivo e técnico, permitindo responder perguntas como:
 
-- Qual e o nivel geral de conformidade dos resultados analisados?
-- Quantos resultados possuem limite de referencia?
-- Quantos resultados estao sem limite de referencia?
-- Quais parametros concentram mais nao conformidades?
-- Quais pontos de monitoramento apresentam maior incidencia?
+- Qual é o nível geral de conformidade dos resultados analisados?
+- Quantos resultados possuem limite de referência?
+- Quantos resultados estão sem limite de referência?
+- Quais parâmetros concentram mais não conformidades?
+- Quais pontos de monitoramento apresentam maior incidência?
 - Como os resultados evoluem ao longo do tempo?
-- Quais responsaveis estao associados aos registros?
-- Como auditar a classificacao de cada resultado?
+- Quais responsáveis estão associados aos registros?
+- Como auditar a classificação de cada resultado?
 
-## Visao Geral do Dashboard
+## Visão Geral do Dashboard
 
-O relatorio possui 8 paginas:
+O relatório possui 8 páginas:
 
-1. **Visao Executiva**
+1. **Visão Executiva**
 2. **Conformidade Ambiental**
-3. **Parametros Criticos**
-4. **Evolucao Temporal**
-5. **Analise por Parametro**
-6. **Analise por Ponto**
-7. **Analise por Responsavel**
-8. **Validacao Tecnica**
+3. **Parâmetros Críticos**
+4. **Evolução Temporal**
+5. **Análise por Parâmetro**
+6. **Análise por Ponto**
+7. **Análise por Responsável**
+8. **Validação Técnica**
 
-A jornada foi desenhada para conduzir o usuario de uma leitura executiva para uma investigacao tecnica, finalizando com uma base de validacao dos resultados.
+A jornada foi desenhada para conduzir o usuário de uma leitura executiva para uma investigação técnica, finalizando com uma base de validação dos resultados.
 
 ## Screenshots
 
-### 1. Visao Executiva
+### 1. Visão Executiva
 
-![Visao Executiva](assets/screenshots/01_visao_executiva.png)
+![Visão Executiva](assets/screenshots/01_visao_executiva.png)
 
 ### 2. Conformidade Ambiental
 
 ![Conformidade Ambiental](assets/screenshots/02_conformidade_ambiental.png)
 
-### 3. Parametros Criticos
+### 3. Parâmetros Críticos
 
-![Parametros Criticos](assets/screenshots/03_parametros_criticos.png)
+![Parâmetros Críticos](assets/screenshots/03_parametros_criticos.png)
 
-### 4. Evolucao Temporal
+### 4. Evolução Temporal
 
-![Evolucao Temporal](assets/screenshots/04_evolucao_temporal.png)
+![Evolução Temporal](assets/screenshots/04_evolucao_temporal.png)
 
-### 5. Analise por Parametro
+### 5. Análise por Parâmetro
 
-![Analise por Parametro](assets/screenshots/05_analise_por_parametro.png)
+![Análise por Parâmetro](assets/screenshots/05_analise_por_parametro.png)
 
-### 6. Analise por Ponto
+### 6. Análise por Ponto
 
-![Analise por Ponto](assets/screenshots/06_analise_por_ponto.png)
+![Análise por Ponto](assets/screenshots/06_analise_por_ponto.png)
 
-### 7. Analise por Responsavel
+### 7. Análise por Responsável
 
-![Analise por Responsavel](assets/screenshots/07_analise_por_responsavel.png)
+![Análise por Responsável](assets/screenshots/07_analise_por_responsavel.png)
 
-### 8. Validacao Tecnica
+### 8. Validação Técnica
 
-![Validacao Tecnica](assets/screenshots/08_validacao_tecnica.png)
+![Validação Técnica](assets/screenshots/08_validacao_tecnica.png)
 
-## Arquitetura Analitica
+## Arquitetura Analítica
 
-Fonte analitica principal:
+Fonte analítica principal:
 
 ```text
 dbo.VW_ConformidadeResultados
@@ -80,7 +93,7 @@ Tabela fato no Power BI:
 FatoResultadosConformidade
 ```
 
-Dimensao temporal:
+Dimensão temporal:
 
 ```text
 DimData
@@ -92,10 +105,10 @@ Relacionamento validado:
 DimData[Date] -> FatoResultadosConformidade[DataColeta]
 ```
 
-Configuracao do relacionamento:
+Configuração do relacionamento:
 
 - Cardinalidade: muitos para um.
-- Direcao de filtro cruzado: unica.
+- Direção de filtro cruzado: única.
 - Relacionamento: ativo.
 
 ## Indicadores Principais
@@ -104,19 +117,19 @@ Configuracao do relacionamento:
 - Resultados com limite
 - Resultados sem limite
 - Resultados conformes
-- Resultados nao conformes
+- Resultados não conformes
 - Taxa de conformidade
-- Taxa de nao conformidade
-- Parametros criticos
+- Taxa de não conformidade
+- Parâmetros críticos
 - Pontos afetados
-- Ultima data de coleta
+- Última data de coleta
 
-Definicoes de governanca:
+Definições de governança:
 
-- **Parametros Criticos**: parametros com ocorrencia de nao conformidade no contexto filtrado do relatorio.
-- **Pontos Afetados**: pontos de monitoramento com pelo menos uma nao conformidade no contexto filtrado do relatorio.
-- **Resultados com Limite**: resultados que possuem limite minimo ou maximo aplicavel.
-- **Resultados sem Limite**: resultados sem limite de referencia cadastrado, tratados como limitacao interpretativa e nao como erro automatico.
+- **Parâmetros Críticos**: parâmetros com ocorrência de não conformidade no contexto filtrado do relatório.
+- **Pontos Afetados**: pontos de monitoramento com pelo menos uma não conformidade no contexto filtrado do relatório.
+- **Resultados com Limite**: resultados que possuem limite mínimo ou máximo aplicável.
+- **Resultados sem Limite**: resultados sem limite de referência cadastrado, tratados como limitação interpretativa e não como erro automático.
 
 ## Exemplos de Medidas DAX
 
@@ -154,22 +167,22 @@ CALCULATE (
 )
 ```
 
-As medidas versionadas estao disponiveis em:
+As medidas versionadas estão disponíveis em:
 
 ```text
 powerbi/dax/medidas_base.dax
 ```
 
-## Decisoes Tecnicas
+## Decisões Técnicas
 
-- O SQL Server permanece como fonte oficial das regras e classificacoes ambientais.
-- O Power BI nao reimplementa regras complexas de conformidade; ele agrega, organiza e comunica os resultados.
+- O SQL Server permanece como fonte oficial das regras e classificações ambientais.
+- O Power BI não reimplementa regras complexas de conformidade; ele agrega, organiza e comunica os resultados.
 - A tabela principal foi modelada como `FatoResultadosConformidade`.
-- A dimensao `DimData` foi criada para suportar filtros e analises temporais.
-- Os indicadores refletem o contexto de filtros e selecoes aplicadas na pagina.
-- A pagina `Validacao Tecnica` foi criada para rastrear a classificacao de cada resultado.
+- A dimensão `DimData` foi criada para suportar filtros e análises temporais.
+- Os indicadores refletem o contexto de filtros e seleções aplicadas na página.
+- A página `Validação Técnica` foi criada para rastrear a classificação de cada resultado.
 
-Mais detalhes estao documentados em:
+Mais detalhes estão documentados em:
 
 ```text
 docs/decisoes_tecnicas.md
@@ -177,32 +190,32 @@ docs/modelo_semantico.md
 docs/blueprint_relatorio.md
 ```
 
-## Validacao Tecnica
+## Validação Técnica
 
-A pagina `Validacao Tecnica` foi incluida para permitir auditoria dos resultados. Ela apresenta campos como:
+A página `Validação Técnica` foi incluída para permitir auditoria dos resultados. Ela apresenta campos como:
 
 - Data da coleta
 - Tipo de amostra
 - Ponto de monitoramento
-- Parametro
+- Parâmetro
 - Valor do resultado
 - Unidade de medida
-- Limites minimo e maximo
-- Classificacao do resultado
-- Indicador de nao conformidade
-- Indicador de limite de referencia
+- Limites mínimo e máximo
+- Classificação do resultado
+- Indicador de não conformidade
+- Indicador de limite de referência
 
-Essa pagina ajuda a explicar por que um resultado foi classificado como conforme, nao conforme ou sem limite de referencia.
+Essa página ajuda a explicar por que um resultado foi classificado como conforme, não conforme ou sem limite de referência.
 
-## Limitacoes do Projeto
+## Limitações do Projeto
 
-- Os dados e limites utilizados possuem finalidade didatica.
-- Os limites de referencia nao substituem enquadramento legal ou normativo oficial.
-- Resultados sem limite de referencia nao sao tratados como erro; eles representam uma limitacao interpretativa.
-- A analise por responsavel representa rastreabilidade operacional dos registros e nao atribuicao direta de causa.
-- Os arquivos CSV exportados nao sao versionados no repositorio publico.
+- Os dados e limites utilizados possuem finalidade didática.
+- Os limites de referência não substituem enquadramento legal ou normativo oficial.
+- Resultados sem limite de referência não são tratados como erro; eles representam uma limitação interpretativa.
+- A análise por responsável representa rastreabilidade operacional dos registros e não atribuição direta de causa.
+- Os arquivos CSV exportados não são versionados no repositório público.
 
-## Estrutura do Repositorio
+## Estrutura do Repositório
 
 ```text
 QualidadeAmbiental_PowerBI/
@@ -242,20 +255,20 @@ QualidadeAmbiental_PowerBI/
 
 ## Como Abrir o Projeto
 
-1. Baixe ou clone este repositorio.
+1. Baixe ou clone este repositório.
 2. Abra o arquivo abaixo no Power BI Desktop:
 
 ```text
 QualidadeAmbiental_Dashboard.pbix
 ```
 
-3. Caso queira atualizar os dados localmente, configure as variaveis de ambiente com base em `.env.example` e execute:
+3. Caso queira atualizar os dados localmente, configure as variáveis de ambiente com base em `.env.example` e execute:
 
 ```powershell
 python .\scripts\exportar_views_powerbi.py --auth windows
 ```
 
-Os arquivos exportados sao gerados em:
+Os arquivos exportados são gerados em:
 
 ```text
 data/exports/
@@ -264,9 +277,13 @@ data/exports/
 ## Tecnologias Utilizadas
 
 - Power BI Desktop
-- DAX
 - Power Query
+- DAX
 - SQL Server
+- Modelagem analítica
+- Governança de indicadores
+- Storytelling com dados
+- Validação técnica
 - Python
 - pyodbc
 - Git
@@ -274,7 +291,7 @@ data/exports/
 ## Status do Projeto
 
 ```text
-Versao portfolio concluida.
+Versão de portfólio concluída.
 ```
 
-O projeto esta pronto para publicacao como case de Business Intelligence, com foco em modelagem analitica, governanca de indicadores, storytelling e validacao tecnica.
+O projeto está pronto para publicação como case de Business Intelligence, com foco em modelagem analítica, governança de indicadores, storytelling e validação técnica.
