@@ -38,7 +38,6 @@ Todas as mudancas relevantes deste projeto devem ser registradas neste arquivo.
 
 ### Adicionado
 
-- `docs/proxima_fase_estetica_portfolio.md` com roteiro para estetica avancada e preparacao do case de portfolio.
 - Backup de seguranca `QualidadeAmbiental_Dashboard_backup_estrutura.pbix` criado a partir do arquivo principal `QualidadeAmbiental_Dashboard.pbix`.
 
 ### Decisoes
@@ -55,10 +54,6 @@ Todas as mudancas relevantes deste projeto devem ser registradas neste arquivo.
 - Layout do relatorio contem 1 pagina criada: `Visao Executiva`.
 - Pagina `Visao Executiva` contem 8 cards ligados a medidas da tabela `FatoResultadosConformidade`.
 
-### Adicionado
-
-- Documento `docs/status_retomada.md` com o estado atual do PBIX, lacunas e proxima etapa recomendada.
-
 ### Corrigido
 
 - Registro anterior que indicava ausencia de `.pbix` consolidado foi marcado como desatualizado.
@@ -74,7 +69,7 @@ Todas as mudancas relevantes deste projeto devem ser registradas neste arquivo.
 - Pasta `assets/` para recursos visuais, imagens e evidencias.
 - Pasta `data/exports/` para arquivos CSV gerados a partir do SQL Server.
 - Automacao Python `scripts/exportar_views_powerbi.py` para exportar views oficiais.
-- Scripts SQL de apoio para configurar e validar o usuario `codex_readonly`.
+- Automacao Python de apoio para extracao das views oficiais.
 - Recomendacao de `DimData` para o primeiro ciclo do modelo Power BI.
 - Medidas DAX previstas para `Parametro Mais Critico` e `Ponto Mais Critico`.
 - Tipos esperados no Power BI documentados em `docs/modelo_semantico.md`.

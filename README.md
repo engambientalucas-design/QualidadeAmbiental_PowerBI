@@ -50,13 +50,10 @@ QualidadeAmbiental_PowerBI/
 |       `-- README.md
 |-- scripts/
 |   |-- exportar_views_powerbi.py
-|   |-- setup_codex_readonly.sql
-|   `-- validar_codex_readonly_ssms.sql
 |-- .env.example
 |-- .gitignore
 |-- CHANGELOG.md
 |-- README.md
-|-- README_AUTOMACOES.md
 `-- requirements.txt
 ```
 
@@ -88,12 +85,6 @@ Status atual:
 - Medidas principais organizadas no modelo.
 - Pagina `Validacao Tecnica` reforcada para rastreabilidade.
 - Projeto liberado para estetica avancada e preparacao de portfolio, com revisao final de agregacoes em tabelas.
-
-Detalhes registrados em:
-
-```text
-docs/status_retomada.md
-```
 
 ## KPIs Iniciais
 

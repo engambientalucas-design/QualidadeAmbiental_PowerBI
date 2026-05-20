@@ -22,11 +22,7 @@ QualidadeAmbiental_Dashboard.pbix
 
 ## Status Atual
 
-O PBIX atual possui a pagina `Visao Executiva` com cards de KPI iniciais. A retomada do trabalho esta documentada em:
-
-```text
-docs/status_retomada.md
-```
+O PBIX atual possui a estrutura analitica completa do dashboard, com 8 paginas e evidencias visuais em `assets/screenshots/`.
 
 ## Fonte de Dados Inicial
 

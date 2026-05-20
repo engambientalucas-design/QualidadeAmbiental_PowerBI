@@ -2,6 +2,22 @@ __pycache__/
 *.pyc
 .env
 *_backup_*.pbix
+
+# Arquivos operacionais/locais fora do portfolio publico
+README_AUTOMACOES.md
+configurar_claude_mcp.ps1
+diagnosticar_instancias_sql.py
+diagnostico_resultado.md
+validar_conexao.py
+scripts/setup_codex_readonly.sql
+scripts/validar_codex_readonly_ssms.sql
+
+# Documentos internos de acompanhamento, mantidos apenas localmente
+docs/status_retomada.md
+docs/refinamentos_senior_powerbi.md
+docs/proxima_fase_estetica_portfolio.md
+docs/checklist_validacao_publicacao.md
+
 data/exports/*.csv
 data/exports/*.json
 data/exports/*.parquet
