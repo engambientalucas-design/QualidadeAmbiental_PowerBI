@@ -1,141 +1,190 @@
-# Dashboard de Qualidade Ambiental - Power BI
+<div align="center">
 
-Camada analítica em Power BI do projeto `QualidadeAmbiental_SQLServer`, com indicadores de conformidade, parâmetros críticos, pontos de monitoramento, análise temporal e validação técnica de resultados ambientais.
+<br/>
 
-Este projeto apresenta a camada de visualização e análise desenvolvida como continuação direta do projeto `QualidadeAmbiental_SQLServer`.
-
-Enquanto o projeto SQL Server concentra a modelagem relacional, regras de negócio, views oficiais e estruturação dos dados ambientais, este repositório representa a camada de visualização, análise executiva, indicadores DAX e validação técnica em Power BI.
-
-A separação entre os repositórios mantém responsabilidades claras dentro de um ecossistema de dados completo:
-
-- `QualidadeAmbiental_SQLServer`: camada de banco de dados, modelagem relacional, regras de conformidade, views e exportações.
-- `QualidadeAmbiental_PowerBI`: camada analítica, tratamento em Power Query, modelo semântico, medidas DAX, dashboards e storytelling.
-
-Fluxo demonstrado:
-
-```text
-SQL Server -> Views oficiais/exportações CSV -> Power Query -> Modelo Power BI -> DAX -> Dashboard Executivo
+```
+╔═══════════════════════════════════════════════════════════════╗
+║          Q U A L I D A D E   A M B I E N T A L               ║
+║                    Power BI · Analytics Layer                 ║
+╚═══════════════════════════════════════════════════════════════╝
 ```
 
-## Objetivo
+**Executive and technical dashboard for environmental quality monitoring.**  
+Analytical continuation of `QualidadeAmbiental_SQLServer` — Power Query · DAX · Semantic Model · Storytelling.
 
-Transformar dados laboratoriais de monitoramento ambiental em um dashboard executivo e técnico, permitindo responder perguntas como:
+<br/>
 
-- Qual é o nível geral de conformidade dos resultados analisados?
-- Quantos resultados possuem limite de referência?
-- Quantos resultados estão sem limite de referência?
-- Quais parâmetros concentram mais não conformidades?
-- Quais pontos de monitoramento apresentam maior incidência?
-- Como os resultados evoluem ao longo do tempo?
-- Quais responsáveis estão associados aos registros?
-- Como auditar a classificação de cada resultado?
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com)
+[![DAX](https://img.shields.io/badge/DAX-0078D4?style=flat-square&logo=microsoft&logoColor=white)](#dax-measures)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)](https://github.com/your-user/QualidadeAmbiental_SQLServer)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](#repository-structure)
+[![Status](https://img.shields.io/badge/status-portfolio%20complete-1A8C4E?style=flat-square)](#project-status)
 
-## Visão Geral do Dashboard
+</div>
 
-O relatório possui 8 páginas:
+---
 
-1. **Visão Executiva**
-2. **Conformidade Ambiental**
-3. **Parâmetros Críticos**
-4. **Evolução Temporal**
-5. **Análise por Parâmetro**
-6. **Análise por Ponto**
-7. **Análise por Responsável**
-8. **Validação Técnica**
+## 📋 Overview
 
-A jornada foi desenhada para conduzir o usuário de uma leitura executiva para uma investigação técnica, finalizando com uma base de validação dos resultados.
+**QualidadeAmbiental\_PowerBI** is the analytical layer of the `QualidadeAmbiental` data ecosystem. It consumes the official views produced by the SQL Server project and delivers an executive and technical dashboard covering conformance indicators, critical parameters, collection points, temporal trends, and full result auditability.
 
-## Screenshots
+The separation between repositories reflects a deliberate architectural boundary:
 
-### 1. Visão Executiva
+| Repository | Responsibility |
+|---|---|
+| [`QualidadeAmbiental_SQLServer`](https://github.com/your-user/QualidadeAmbiental_SQLServer) | Relational modeling · business rules · conformance views · data contracts |
+| `QualidadeAmbiental_PowerBI` | Semantic model · Power Query transformations · DAX measures · reporting · storytelling |
 
-![Visão Executiva](assets/screenshots/01_visao_executiva.png)
+**End-to-end data flow:**
 
-### 2. Conformidade Ambiental
-
-![Conformidade Ambiental](assets/screenshots/02_conformidade_ambiental.png)
-
-### 3. Parâmetros Críticos
-
-![Parâmetros Críticos](assets/screenshots/03_parametros_criticos.png)
-
-### 4. Evolução Temporal
-
-![Evolução Temporal](assets/screenshots/04_evolucao_temporal.png)
-
-### 5. Análise por Parâmetro
-
-![Análise por Parâmetro](assets/screenshots/05_analise_por_parametro.png)
-
-### 6. Análise por Ponto
-
-![Análise por Ponto](assets/screenshots/06_analise_por_ponto.png)
-
-### 7. Análise por Responsável
-
-![Análise por Responsável](assets/screenshots/07_analise_por_responsavel.png)
-
-### 8. Validação Técnica
-
-![Validação Técnica](assets/screenshots/08_validacao_tecnica.png)
-
-## Arquitetura Analítica
-
-Fonte analítica principal:
-
-```text
-dbo.VW_ConformidadeResultados
+```
+SQL Server
+    └── dbo.VW_ConformidadeResultados (official view)
+            │
+            ▼
+    exportar_views_powerbi.py  ──►  data/exports/*.csv
+            │
+            ▼
+    Power Query  ──►  FatoResultadosConformidade + DimData
+            │
+            ▼
+    DAX Measures  ──►  Conformance · Criticality · Temporal · Audit
+            │
+            ▼
+    Dashboard  ──►  8 analytical pages
 ```
 
-Tabela fato no Power BI:
+> Reference limits are **didactic** and do not constitute regulatory thresholds without specific normative validation.
 
-```text
-FatoResultadosConformidade
+---
+
+## 🗂 Table of Contents
+
+- [Semantic Model](#semantic-model)
+- [Dashboard Pages](#dashboard-pages)
+- [DAX Measures](#dax-measures)
+- [Indicator Governance](#indicator-governance)
+- [Technical Decisions](#technical-decisions)
+- [Validation Indicators](#validation-indicators)
+- [Repository Structure](#repository-structure)
+- [How to Open](#how-to-open)
+- [Limitations](#limitations)
+- [Technologies](#technologies)
+
+---
+
+## 🧩 Semantic Model
+
+```
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                     Power BI Semantic Model                     │
+  ├─────────────────────────────────────────────────────────────────┤
+  │                                                                 │
+  │   DimData                      FatoResultadosConformidade       │
+  │   ┌──────────────────┐         ┌───────────────────────────┐   │
+  │   │ Date  (PK)       │─────────│ DataColeta  (FK)          │   │
+  │   │ Year             │ 1  :  * │ NomeParametro             │   │
+  │   │ Month            │         │ NomePonto                 │   │
+  │   │ MonthName        │         │ NomeResponsavel           │   │
+  │   │ Quarter          │         │ TipoAmostra               │   │
+  │   │ YearMonth        │         │ ValorResultado            │   │
+  │   └──────────────────┘         │ UnidadeMedida             │   │
+  │                                │ ValorMinimo               │   │
+  │   Relationship config:         │ ValorMaximo               │   │
+  │   · Cardinality: many-to-one   │ Classificacao             │   │
+  │   · Cross-filter: single       │ IndicadorNaoConforme      │   │
+  │   · Status: active             │ IndicadorComLimite        │   │
+  │                                └───────────────────────────┘   │
+  │                                                                 │
+  └─────────────────────────────────────────────────────────────────┘
 ```
 
-Dimensão temporal:
+**Source:** `dbo.VW_ConformidadeResultados` — official SQL Server view.  
+The semantic model does not re-implement conformance rules. It aggregates and communicates what the database layer has already classified.
 
-```text
-DimData
+---
+
+## 🖥 Dashboard Pages
+
+The report follows a deliberate analytical journey: executive reading → dimensional breakdown → technical audit.
+
+```
+  Page 1 · Executive Overview
+  ───────────────────────────────────────────────────────────────────
+  Global KPIs: total results · conformance rate · non-conformances
+  High-level summary for non-technical stakeholders
+
+  Page 2 · Environmental Conformance
+  ───────────────────────────────────────────────────────────────────
+  Breakdown by classification: Conformant · Above Max · Below Min
+  Results without reference limit — treated as interpretive gap
+
+  Page 3 · Critical Parameters
+  ───────────────────────────────────────────────────────────────────
+  Parameters ranked by non-conformance count and proportion
+  Visual: ranking bar chart with absolute and relative values
+
+  Page 4 · Temporal Evolution
+  ───────────────────────────────────────────────────────────────────
+  Conformance trend over time via DimData relationship
+  Supports identification of deterioration or improvement patterns
+
+  Page 5 · Analysis by Parameter
+  ───────────────────────────────────────────────────────────────────
+  Detailed breakdown per environmental parameter
+  Cross-filter enabled for parameter-level drill-down
+
+  Page 6 · Analysis by Collection Point
+  ───────────────────────────────────────────────────────────────────
+  Non-conformance incidence per monitoring location
+  Highlights hotspots in the collection network
+
+  Page 7 · Analysis by Analyst
+  ───────────────────────────────────────────────────────────────────
+  Operational traceability — results linked by responsible analyst
+  Not a direct attribution of causality; operational record-keeping
+
+  Page 8 · Technical Validation
+  ───────────────────────────────────────────────────────────────────
+  Row-level audit table: date · type · point · parameter · value
+  Limit min/max · classification · conformance flags
+  Answers: why was this result classified as conformant / non-conformant?
 ```
 
-Relacionamento validado:
+---
 
-```text
-DimData[Date] -> FatoResultadosConformidade[DataColeta]
-```
+## ƒ DAX Measures
 
-Configuração do relacionamento:
-
-- Cardinalidade: muitos para um.
-- Direção de filtro cruzado: única.
-- Relacionamento: ativo.
-
-## Indicadores Principais
-
-- Total de resultados
-- Resultados com limite
-- Resultados sem limite
-- Resultados conformes
-- Resultados não conformes
-- Taxa de conformidade
-- Taxa de não conformidade
-- Parâmetros críticos
-- Pontos afetados
-- Última data de coleta
-
-Definições de governança:
-
-- **Parâmetros Críticos**: parâmetros com ocorrência de não conformidade no contexto filtrado do relatório.
-- **Pontos Afetados**: pontos de monitoramento com pelo menos uma não conformidade no contexto filtrado do relatório.
-- **Resultados com Limite**: resultados que possuem limite mínimo ou máximo aplicável.
-- **Resultados sem Limite**: resultados sem limite de referência cadastrado, tratados como limitação interpretativa e não como erro automático.
-
-## Exemplos de Medidas DAX
+All measures are versioned in `powerbi/dax/medidas_base.dax`.
 
 ```DAX
 Total Resultados =
 COUNTROWS ( FatoResultadosConformidade )
+```
+
+```DAX
+Resultados Com Limite =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[IndicadorComLimite] = 1
+)
+```
+
+```DAX
+Resultados Sem Limite =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[IndicadorComLimite] = 0
+)
+```
+
+```DAX
+Resultados Conformes =
+CALCULATE (
+    [Total Resultados],
+    FatoResultadosConformidade[IndicadorNaoConforme] = 0,
+    FatoResultadosConformidade[IndicadorComLimite] = 1
+)
 ```
 
 ```DAX
@@ -167,131 +216,160 @@ CALCULATE (
 )
 ```
 
-As medidas versionadas estão disponíveis em:
+---
 
-```text
-powerbi/dax/medidas_base.dax
+## 📐 Indicator Governance
+
+| Indicator | Definition |
+|---|---|
+| **Total Results** | All rows in `FatoResultadosConformidade` within the current filter context |
+| **Results with Limit** | Results with an applicable minimum or maximum reference value |
+| **Results without Limit** | Results with no registered reference limit — interpretive gap, not a data error |
+| **Conformant Results** | Results with a limit where the value falls within the acceptable range |
+| **Non-Conformant Results** | Results exceeding the maximum or falling below the minimum reference |
+| **Conformance Rate** | `Conformant / Results with Limit` — excludes limit-less results from denominator |
+| **Critical Parameters** | Parameters with at least one non-conformance in the current filter context |
+| **Affected Points** | Collection points with at least one non-conformance in the current filter context |
+
+> All indicators respect the active filter context. Values change dynamically with page-level slicers and cross-filters.
+
+---
+
+## ⚖ Technical Decisions
+
+| Decision | Rationale |
+|---|---|
+| SQL Server as single source of conformance truth | The Power BI layer does not re-implement classification logic; it consumes pre-classified data from official views |
+| `FatoResultadosConformidade` as the central fact table | Simplifies the semantic model; avoids redundant dimension tables for a didactic dataset |
+| `DimData` as an explicit time dimension | Enables temporal analysis without relying on implicit date hierarchies |
+| `IndicadorNaoConforme` as a numeric flag | Enables clean `CALCULATE` filter predicates without text-based conditions |
+| `IndicadorComLimite` as a separate flag | Separates "limit-less results" from conformance computation; avoids denominator inflation |
+| Page 8 (Technical Validation) as an audit surface | Provides full row-level traceability — critical for credibility in regulatory-adjacent contexts |
+| CSV export via Python script | Decouples the BI layer from live SQL Server dependency; supports offline demonstration |
+
+Full documentation: `docs/decisoes_tecnicas.md` · `docs/modelo_semantico.md` · `docs/blueprint_relatorio.md`
+
+---
+
+## ✔ Validation Indicators
+
+Expected final state, consistent with `QualidadeAmbiental_SQLServer`:
+
+| Indicator | Expected |
+|---|---|
+| Total analytical results | 72 |
+| Results with reference limit | 57 |
+| Results without reference limit | 15 |
+| Conformant results (with limit) | 50 |
+| Non-conformant results (with limit) | 7 |
+| Conformance rate | 87.7% |
+
+These numbers mirror the validated state of the SQL Server layer and serve as the acceptance criteria for any data refresh or model update.
+
+---
+
+## 📁 Repository Structure
+
 ```
-
-## Decisões Técnicas
-
-- O SQL Server permanece como fonte oficial das regras e classificações ambientais.
-- O Power BI não reimplementa regras complexas de conformidade; ele agrega, organiza e comunica os resultados.
-- A tabela principal foi modelada como `FatoResultadosConformidade`.
-- A dimensão `DimData` foi criada para suportar filtros e análises temporais.
-- Os indicadores refletem o contexto de filtros e seleções aplicadas na página.
-- A página `Validação Técnica` foi criada para rastrear a classificação de cada resultado.
-
-Mais detalhes estão documentados em:
-
-```text
-docs/decisoes_tecnicas.md
-docs/modelo_semantico.md
-docs/blueprint_relatorio.md
-```
-
-## Validação Técnica
-
-A página `Validação Técnica` foi incluída para permitir auditoria dos resultados. Ela apresenta campos como:
-
-- Data da coleta
-- Tipo de amostra
-- Ponto de monitoramento
-- Parâmetro
-- Valor do resultado
-- Unidade de medida
-- Limites mínimo e máximo
-- Classificação do resultado
-- Indicador de não conformidade
-- Indicador de limite de referência
-
-Essa página ajuda a explicar por que um resultado foi classificado como conforme, não conforme ou sem limite de referência.
-
-## Limitações do Projeto
-
-- Os dados e limites utilizados possuem finalidade didática.
-- Os limites de referência não substituem enquadramento legal ou normativo oficial.
-- Resultados sem limite de referência não são tratados como erro; eles representam uma limitação interpretativa.
-- A análise por responsável representa rastreabilidade operacional dos registros e não atribuição direta de causa.
-- Os arquivos CSV exportados não são versionados no repositório público.
-
-## Estrutura do Repositório
-
-```text
 QualidadeAmbiental_PowerBI/
-|-- assets/
-|   |-- README.md
-|   `-- screenshots/
-|-- data/
-|   `-- exports/
-|       |-- .gitkeep
-|       `-- README.md
-|-- docs/
-|   |-- blueprint_relatorio.md
-|   |-- decisoes_tecnicas.md
-|   |-- dicionario_bi.md
-|   |-- escopo_analitico.md
-|   |-- medidas_dax.md
-|   |-- modelo_semantico.md
-|   |-- plano_paginas.md
-|   `-- storytelling.md
-|-- powerbi/
-|   |-- README.md
-|   |-- dax/
-|   |   |-- README.md
-|   |   `-- medidas_base.dax
-|   `-- powerquery/
-|       |-- README.md
-|       `-- importacao_csv.md
-|-- scripts/
-|   `-- exportar_views_powerbi.py
-|-- .env.example
-|-- .gitignore
-|-- CHANGELOG.md
-|-- QualidadeAmbiental_Dashboard.pbix
-|-- README.md
-`-- requirements.txt
+│
+├── assets/
+│   └── screenshots/                       # Dashboard page screenshots
+│
+├── data/
+│   └── exports/                           # CSV exports from SQL Server views
+│       ├── .gitkeep
+│       └── README.md                      # Export format documentation
+│
+├── docs/
+│   ├── blueprint_relatorio.md             # Page-by-page report specification
+│   ├── decisoes_tecnicas.md               # Technical design decisions log
+│   ├── dicionario_bi.md                   # BI field-level dictionary
+│   ├── escopo_analitico.md                # Analytical scope and boundaries
+│   ├── medidas_dax.md                     # Full DAX measure reference
+│   ├── modelo_semantico.md                # Semantic model documentation
+│   ├── plano_paginas.md                   # Page planning and layout logic
+│   └── storytelling.md                   # Narrative flow and audience design
+│
+├── powerbi/
+│   ├── dax/
+│   │   └── medidas_base.dax               # Versioned DAX measures
+│   └── powerquery/
+│       └── importacao_csv.md              # Power Query transformation steps
+│
+├── scripts/
+│   └── exportar_views_powerbi.py          # Python export script (pyodbc)
+│
+├── .env.example                           # Environment variable template
+├── .gitignore                             # Excludes CSV exports and .pbix binaries
+├── CHANGELOG.md
+├── QualidadeAmbiental_Dashboard.pbix      # Power BI Desktop report file
+├── README.md
+└── requirements.txt                       # Python dependencies (pyodbc, etc.)
 ```
 
-## Como Abrir o Projeto
+> CSV export files are not tracked in the public repository. The `.pbix` binary is included for direct portfolio access.
 
-1. Baixe ou clone este repositório.
-2. Abra o arquivo abaixo no Power BI Desktop:
+---
 
-```text
-QualidadeAmbiental_Dashboard.pbix
+## ▶ How to Open
+
+**Direct access (no SQL Server required):**
+
+```
+1. Clone or download the repository
+2. Open QualidadeAmbiental_Dashboard.pbix in Power BI Desktop
 ```
 
-3. Caso queira atualizar os dados localmente, configure as variáveis de ambiente com base em `.env.example` e execute:
+**With local data refresh:**
 
 ```powershell
+# Configure environment variables
+cp .env.example .env
+# Edit .env with your SQL Server instance details
+
+# Export views to CSV
 python .\scripts\exportar_views_powerbi.py --auth windows
+
+# Refresh data source in Power BI Desktop
+# Data source path: data/exports/
 ```
 
-Os arquivos exportados são gerados em:
+> The export script connects via `pyodbc` using Windows Authentication. See `docs/decisoes_tecnicas.md` for connection configuration details.
 
-```text
-data/exports/
+---
+
+## ⚠ Limitations
+
+- All data and reference limits are **didactic** — not legal or regulatory thresholds.
+- Results without a reference limit are treated as an interpretive gap, not a data quality error.
+- Analyst-level analysis represents operational record traceability, not causal attribution.
+- CSV export files are not version-controlled. The exported dataset reflects the SQL Server state at time of export.
+- The `.pbix` file is a binary. Diff tracking of report changes is not available through standard Git tooling.
+
+---
+
+## 🛠 Technologies
+
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com)
+[![DAX](https://img.shields.io/badge/DAX-0078D4?style=flat-square&logo=microsoft&logoColor=white)](#)
+[![Power Query](https://img.shields.io/badge/Power%20Query-217346?style=flat-square&logo=microsoft&logoColor=white)](#)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)](#)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](#)
+[![pyodbc](https://img.shields.io/badge/pyodbc-3776AB?style=flat-square&logo=python&logoColor=white)](#)
+[![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)](#)
+
+---
+
+<div align="center">
+
+<br/>
+
+```
+QualidadeAmbiental_PowerBI · Analytics Layer · Portfolio Complete
 ```
 
-## Tecnologias Utilizadas
+*Part of the QualidadeAmbiental data ecosystem →*
+[`QualidadeAmbiental_SQLServer`](https://github.com/your-user/QualidadeAmbiental_SQLServer)
 
-- Power BI Desktop
-- Power Query
-- DAX
-- SQL Server
-- Modelagem analítica
-- Governança de indicadores
-- Storytelling com dados
-- Validação técnica
-- Python
-- pyodbc
-- Git
-
-## Status do Projeto
-
-```text
-Versão de portfólio concluída.
-```
-
-O projeto está pronto para publicação como case de Business Intelligence, com foco em modelagem analítica, governança de indicadores, storytelling e validação técnica.
+</div>
